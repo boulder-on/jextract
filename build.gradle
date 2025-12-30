@@ -28,8 +28,10 @@ def static checkPath(String p) {
     }
 }
 
-def llvm_home = project.property("llvm_home")
-def jdk_home = project.property("jdk_home")
+def llvm_home = "C:\\Program Files\\LLVM"
+//project.property("llvm_home")
+def jdk_home = "C:\\java\\jdk-25+36"
+//project.property("jdk_home")
 checkPath(llvm_home)
 checkPath("${llvm_home}/lib/clang")
 def clang_versions = new File("${llvm_home}/lib/clang/").list();
@@ -60,7 +62,7 @@ repositories {
 }
 
 compileJava {
-    options.release = 23
+    options.release = 25
     options.fork = true
     options.forkOptions.executable = "${jdk_home}/bin/javac${os_exe_suffix}"
 }

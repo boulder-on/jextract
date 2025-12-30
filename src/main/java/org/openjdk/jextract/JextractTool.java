@@ -59,7 +59,7 @@ import java.util.stream.Stream;
  */
 public final class JextractTool {
 
-    public static final boolean DEBUG = Boolean.getBoolean("jextract.debug");
+    public static final boolean DEBUG = true; //Boolean.getBoolean("jextract.debug");
     private static final boolean isMacOSX =
             System.getProperty("os.name", "unknown").equals("Mac OS X");
 

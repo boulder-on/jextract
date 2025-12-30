@@ -86,7 +86,7 @@ final class StructBuilder extends ClassSourceBuilder implements OutputFactory.Bu
         }
     }
 
-    void end() {
+    public void end() {
         if (!inAnonymousNested()) {
             emitAsSlice();
             emitSizeof();

@@ -27,6 +27,7 @@
 module org.openjdk.jextract {
     requires transitive java.compiler;
     exports org.openjdk.jextract;
+    exports org.openjdk.jextract.impl;
 
     provides java.util.spi.ToolProvider with
         org.openjdk.jextract.JextractTool.JextractToolProvider;

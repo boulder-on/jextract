@@ -51,7 +51,8 @@ import java.util.stream.IntStream;
 abstract class ClassSourceBuilder {
     enum Kind {
         CLASS("class"),
-        INTERFACE("interface");
+        INTERFACE("interface"),
+        RECORD("record");
 
         final String kindName;
 
@@ -61,10 +62,10 @@ abstract class ClassSourceBuilder {
     }
 
     private final SourceFileBuilder sb;
-    private final String modifiers;
-    private final Kind kind;
-    private final String className;
-    private final String superName;
+    final String modifiers;
+    final Kind kind;
+    final String className;
+    final String superName;
     private final ClassSourceBuilder enclosing;
     private final String runtimeHelperName;
 
@@ -133,6 +134,10 @@ abstract class ClassSourceBuilder {
     void appendLines(String s) {
         sb.appendLines(s);
     }
+    void append(String s) {
+        sb.appendString(s);
+    }
+
     void appendLines(String s, String... args) {
         sb.appendLines(format(s, args));
     }

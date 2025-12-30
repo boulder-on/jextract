@@ -40,7 +40,7 @@ import java.util.List;
  * particular Tree is processed or skipped.
  */
 public class OutputFactory implements Declaration.Visitor<Void, Declaration> {
-    protected final ToplevelBuilder toplevelBuilder;
+    protected final PassportTopLevelBuilder toplevelBuilder;
     protected Builder currentBuilder;
 
     public static JavaSourceFile[] generateWrapped(Declaration.Scoped decl,
@@ -49,12 +49,12 @@ public class OutputFactory implements Declaration.Visitor<Void, Declaration> {
                                                    boolean useSystemLoadLibrary,
                                                    String sharedClassName) {
         String clsName = JavaName.getOrThrow(decl);
-        ToplevelBuilder toplevelBuilder = new ToplevelBuilder(pkgName, clsName,
+        PassportTopLevelBuilder toplevelBuilder = new PassportTopLevelBuilder(pkgName, clsName,
                 libs, useSystemLoadLibrary, sharedClassName);
         return new OutputFactory(toplevelBuilder).generate(decl);
     }
 
-    private OutputFactory(ToplevelBuilder toplevelBuilder) {
+    private OutputFactory(PassportTopLevelBuilder toplevelBuilder) {
         this.toplevelBuilder = toplevelBuilder;
         this.currentBuilder = toplevelBuilder;
     }
@@ -89,7 +89,7 @@ public class OutputFactory implements Declaration.Visitor<Void, Declaration> {
         Skip.with(d); // do not generate twice
         boolean isStructKind = Utils.isStructOrUnion(d);
         Builder prevBuilder = null;
-        StructBuilder structBuilder = null;
+        Builder structBuilder = null;
         if (isStructKind) {
             prevBuilder = currentBuilder;
             currentBuilder = structBuilder = currentBuilder.addStruct(d);
@@ -214,12 +214,15 @@ public class OutputFactory implements Declaration.Visitor<Void, Declaration> {
             throw new UnsupportedOperationException("Not implemented");
         }
 
-        default StructBuilder addStruct(Declaration.Scoped structTree) {
+        default OutputFactory.Builder addStruct(Declaration.Scoped structTree) {
             throw new UnsupportedOperationException("Not implemented");
         }
 
         default void addFunctionalInterface(Declaration parentDecl, Type.Function funcType) {
             throw new UnsupportedOperationException("Not implemented");
         }
+
+        default void end()
+        {}
     }
 }

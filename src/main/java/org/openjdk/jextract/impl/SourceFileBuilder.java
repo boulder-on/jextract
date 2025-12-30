@@ -113,6 +113,11 @@ final class SourceFileBuilder {
         s.lines().map(l -> l.isEmpty() ? "\n" : indent + l + "\n").forEach(sb::append);
     }
 
+    public void appendString(String s) {
+        // we don't just simply use indent here, since that will also indent empty lines which adds trailing whitespace
+        sb.append(s);
+    }
+
     public void appendIndentedLines(String s) {
         incrAlign();
         appendLines(s);
